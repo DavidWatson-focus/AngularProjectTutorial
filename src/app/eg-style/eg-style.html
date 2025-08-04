@@ -1,0 +1,18 @@
+<p [ngStyle]="{'color': blue}">This is ngStyle Example</p>
+<p>{{ 'hello angular' | titlecase }}</p>
+<p>{{'angular' | uppercase }}</p>
+<p>{{ 10 | currency : 'GBP' }}</p>
+
+<p> {{ 10 | currency: 'INR'}} </p>
+<p> {{12345 | currency: 'INR':'symbol':'4.2-2'}} </p>
+
+<p> {{date | date}} </p>
+<p> {{date | date: 'medium'}} </p>
+<p> {{date | date: 'shortTime'}} </p>
+<p> {{date | date: 'hh:mm:ss'}}</p>
+<p> {{date | date: 'MMM dd, yyyy "at" hh:mm a'}} </p>
+
+<p>{{ 2 | percent}}</p>
+<p>{{ 0.5 | percent}}</p>
+<p>{{ 3/5 | percent:'2.0-5'}}</p>
+<p>{{ 1/12 | percent:'3.3-5'}}</p>

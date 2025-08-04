@@ -1,0 +1,22 @@
+<form #loginform="ngForm" (ngSubmit)="onSubmit(loginform)">
+    <label for="name">Name: </label>
+    <input #name=ngModel required type="email" id="name" name="name" [(ngModel)]="model.name"><br><br>
+    <label for="pass">Password: </label>
+    <input #pass=ngModel type="text" id="pass" name="pass" [(ngModel)]="model.password"><br><br>
+    <label for="gender">Gender</label>
+    <input type="radio" required id="gender" value="f" name="gender" [(ngModel)]="model.gender"> : Female
+    <input type="radio" required id="gender2" name="gender" value="m" [(ngModel)]="model.gender"> : Male<br><br>
+    <label for="city">City</label>
+    <select #city=ngModel required id="city" name="city" [(ngModel)]="model.city">
+        <option disabled selected value="">--Choose City--</option>
+        <option>New Delhi</option>
+        <option>Chennai</option>
+        <option>Mumbai</option>
+        <option>Kolkata</option>
+    </select>
+    <br><br>
+    <label for="terms"><input #terms=ngModel type="checkbox" required id="terms" name="terms" [(ngModel)]="model.terms"> : Terms</label><br><br>
+
+    <button>Send</button>
+    <button (click)="loginform.reset()"> Reset </button>
+</form>

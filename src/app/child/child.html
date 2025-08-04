@@ -1,0 +1,61 @@
+<p>child works!</p>
+<p>{{greet1()}}</p>
+
+<button (click)="changedValue()">Click</button>
+<p>{{counter}}</p>
+
+<p *ngIf="hybrid">The car is hybrid.</p>
+<p *ngIf="nonhybrid">The car is non-hybrid.</p>
+
+@if (nonhybrid) {
+    <p>The car is hybrid</p>
+}
+@else {
+    <p>The car is non-hybrid</p>
+}
+<ol>
+    <li *ngFor="let i of cars"> {{i}} </li>
+</ol>
+
+<ol>
+    <li *ngFor="let i of car | keyvalue">
+        {{i.key}} is {{i.value}}
+    </li>
+</ol>
+
+@for (item of cars; track $index) {
+    <p>{{$index}} : {{item}}</p>
+}
+
+<ol>
+    @for (item of new_cars; track $index) {
+        <li>{{$index}} : {{item}}</li>
+    }
+    @empty {
+        <p> No cars found </p>
+    }
+</ol>
+
+<table border=1>
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Type</td>
+            <td>Price</td>
+        </tr>
+    </thead>
+    <tbody>
+        @for (i of cars_2; track i.name) {
+            <tr>
+                <td>{{i.name}}</td>
+                <td>{{i.type}}</td>
+                <td>{{i.price}}</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a routerLink="p1">P1</a>
+<a routerLink="p2">P2</a>
+
+<router-outlet></router-outlet>

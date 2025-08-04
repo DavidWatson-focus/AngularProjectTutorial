@@ -1,0 +1,25 @@
+<h1>{{title}}</h1>
+<form novalidate [formGroup]="loginForm" (ngSubmit)="loginUser()">
+    <label>Email: <input type="email" name="email" formControlName="email">
+        <span *ngIf="loginForm.get('email')?.hasError('required') && loginForm.get('email')?.dirty">Email Requried</span>
+        <span *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"> Email Invalid </span>
+    </label><br><br>
+    <label>Password: <input type="password" name="pass" formControlName="pass"></label>
+    <span *ngIf="loginForm.get('pass')?.hasError('required') && loginForm.get('pass')?.dirty"> Password Required</span> 
+    <span *ngIf="!loginForm.get('pass')?.valid && loginForm.get('pass')?.touched"> Password Invalid</span> 
+    <br><br>
+    <button>Send</button>
+    <p> {{loginForm.value | json}} </p>
+    <p> {{loginForm.status}} </p>
+    <p> {{loginForm.valid | json}} </p>
+</form>
+
+<form novalidate [formGroup]="loginForm2">
+    <label>Email: <input type="email" name="email" required formControlName="email"></label>
+    <label>Password: <input type="password" name="pass" required formControlName="pass"></label>
+    <p>{{loginForm2.valid}}</p>
+    <button (click)="setVal()"> Set </button>
+    <button (click)="patchVal()"> Patch </button>
+    <p> {{loginForm2.value | json}} </p>
+    <p> {{loginForm2.valid}} </p>
+</form>

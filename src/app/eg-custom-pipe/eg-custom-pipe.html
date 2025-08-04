@@ -1,0 +1,11 @@
+<p>{{'eg-custom-pipe works!' | custom}}</p>
+
+<table>
+    @for (i of cars | sort : 'price' : true; track $index) {
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.type}}</td>
+            <td>{{i.price}}</td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,20 @@
+
+<main class="main">
+  <h1>{{title}}</h1>
+  <app-view-content-child [message]="msg" >
+    
+  </app-view-content-child>
+  <nav>
+    <a href="">Home</a>
+    <a href="/product">Product</a>
+    <a href="/login">Login</a>
+    <a href="/search">Search</a>
+    <a href="/rxjs">RxJs Observables</a>
+    <a href="/service">Service</a>
+  </nav>
+  <input [(ngModel)]="input" type="text" name="egInput">
+  {{input}}
+  <app-rxjs-eg [input]="input"></app-rxjs-eg>
+<router-outlet />
+</main>
+
